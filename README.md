@@ -1,5 +1,7 @@
 # RenderStudio — AI-Powered Architectural Visualization
 
+![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=next.js&logoColor=white) ![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white) ![FFmpeg](https://img.shields.io/badge/FFmpeg-Media_Processing-007808)
+
 RenderStudio is an AI-assisted architectural visualization workspace. It brings a web application together with a dedicated Python service to orchestrate image, video, and audio generation workflows for architectural and interior-design use cases.
 
 The repository is organized around a clear separation between the product interface, AI/media processing, and shared persistence.
@@ -91,6 +93,22 @@ npm run dev
 ```
 
 Do not commit real API keys, database passwords, payment secrets, or other credentials. Use separate development credentials and environment variables.
+
+
+## High-level architecture
+
+```mermaid
+flowchart LR
+    U[User] --> W[Next.js web app]
+    W --> DB[(PostgreSQL)]
+    W --> Q[Generation job]
+    Q --> API[FastAPI worker]
+    API --> P[AI provider adapters]
+    API --> M[FFmpeg media processing]
+    P --> O[Generated output]
+    M --> O
+    O --> DB
+```
 
 ## Engineering focus
 
